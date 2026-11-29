@@ -1,0 +1,222 @@
+version: "v0.4"
+project:
+  name: "Radical identity testing modulo random primes: the algebraic part, with Besicovitch's theorem for primes"
+  description: >-
+    Radical identity testing asks whether an integer arithmetic circuit vanishes
+    at nonnegative real radicals a_1^(1/d_1), ..., a_n^(1/d_n). This
+    formalization covers the algebraic part of a randomized algorithm with
+    one-sided error that reduces the circuit modulo primes p = B'k - 1 and
+    evaluates it in the field with p^2 elements. Without hypotheses it proves
+    Besicovitch's theorem for primes (for distinct primes q and D >= 1, the
+    products of the q^(e_q/D) with 0 <= e_q < D are linearly independent over
+    Q) and the existence of (2^s D0)-th roots of every element of Z/pZ in
+    GaloisField p 2 when 2^t divides p + 1 with t >= 2 and s <= t, D0 is odd and
+    gcd(p - 1, D0) = 1. The main statement combines these with a free
+    presentation of the radical ring over a pairwise coprime basis without
+    perfect powers and an explicit bound on the norm: a zero value maps to zero
+    for every prime and every choice of roots; root families exist at every
+    admissible candidate; and if at least theta K of the candidates k <= K are
+    admissible, then for a nonzero value at least theta K - 3 sigma 4^sigma of
+    them are admissible and give a nonzero value, where sigma bounds the sizes
+    of the input. The density of admissible primes enters only as this explicit
+    counting hypothesis; the source preprint derives it from a theorem of
+    Thorner and Zaman, which is not formalized. The normalization data and size
+    bounds are hypotheses, and running time, primality testing and probability
+    amplification are not formalized, so the claim that the problem is in coRP
+    is not itself a formal statement here.
+  authors:
+    - "Filip Majchrzak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Filip Majchrzak"
+classification:
+  arxiv: ["cs.CC", "math.NT", "cs.SC"]
+  msc2020: ["68Q25", "68W20", "11J72", "11Y16", "12E20", "03B35"]
+sources:
+  - title: "Radical identity testing is in coRP"
+    authors: ["Filip Majchrzak"]
+    id: "10.5281/zenodo.24663993"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24663993"
+    relationship: formalizes
+    note: >-
+      Preprint, version 1.1 (29 November 2026), not peer-reviewed. Formalized in
+      the proof development and used by the compared statements: Theorem 2.3
+      (Besicovitch, prime case), the root existence of Lemmas 3.2 and 3.3,
+      Proposition 2.4 and Corollary 2.5 (free presentation, homomorphisms from
+      root families), Lemmas 2.7 and 2.8, Propositions 4.1 and 4.2 with an
+      explicit norm bound in the role of Lemma 2.9, and the counting step of the
+      proof of Theorem 6.1, as summarized in Section 9 (Verification status).
+      Not formalized:
+      Proposition 5.7 (density of admissible primes, which the Lean statement
+      assumes), Lemma 2.1 (normalization algorithm), the running time and the
+      probability bounds of Theorem 6.1, Theorem 2 (nested radicals) and
+      Corollary 3 (one-prime certificates).
+    author_endorsement: participated
+  - title: "On the linear independence of fractional powers of integers"
+    authors: ["A. S. Besicovitch"]
+    id: "10.1112/jlms/s1-15.1.3"
+    type: paper
+    location: "J. London Math. Soc. 15 (1940), 3-6; the case of distinct primes"
+    relationship: independently-proves
+    note: >-
+      Only the prime case is formalized, and by a standard argument that is not
+      Besicovitch's original proof: minimal binomials of real radicals,
+      vanishing traces of irrational radicals, and q-adic valuations.
+    author_endorsement: n/a
+  - title: "Identity testing for radical expressions"
+    authors: ["Nikhil Balaji", "Klara Nosan", "Mahsa Shirmohammadi", "James Worrell"]
+    id: "10.1145/3531130.3533331"
+    type: paper
+    location: "Proc. 37th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS 2022), pp. 1-11; arXiv:2202.07961"
+    relationship: background
+    note: >-
+      Formulates and studies the problem; gives the coNP bound under GRH that the
+      source preprint improves. No result of this paper is formalized here, and
+      no endorsement is claimed.
+  - title: "Refinements to the prime number theorem for arithmetic progressions"
+    authors: ["Jesse Thorner", "Asif Zaman"]
+    id: "10.1007/s00209-023-03414-3"
+    type: paper
+    location: "Math. Z. 306 (2024); Corollary 1.4 and Remark 1.5"
+    relationship: background
+    note: >-
+      The source preprint derives the density of admissible primes from this
+      theorem (its Proposition 5.7). Neither the theorem nor that derivation is
+      formalized: the Lean main statement assumes the counting hypothesis
+      DensityHypothesis instead.
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24663993"
+    relationship: builds-on
+    note: >-
+      Same substantive proof development: the 17 Lean files supplied with the
+      preprint (archive rit-lean-v1.1.zip in the Zenodo record), ported to the
+      module system and wrapped for Comparator. Port changes only: module
+      headers, public imports and exposed public sections; one added Mathlib
+      import (Mathlib.Algebra.Ring.Hom.InjSurj, no longer visible transitively
+      under the module system); Circuit.size and Circuit.maxConst moved verbatim
+      from RitNormBound to RitCircuit, so that they elaborate exactly as in the
+      one-file Challenge. No declaration name, statement or proof was changed.
+      The author is not aware of other formalizations of these results; no
+      systematic search of formal libraries has been recorded.
+status:
+  scope: >-
+    Formalized and compared: Besicovitch's theorem for primes; existence of the
+    roots in GaloisField p 2; and the assembled algebraic statement
+    rit_main_density_only_size (one-sided error, existence of root families at
+    admissible candidates, and the count of detecting candidates with the
+    explicit bound 3 sigma 4^sigma), whose only hypotheses besides elementary
+    data are the counting density hypothesis, the normalization data (pairwise
+    coprime bases > 1 without perfect powers, a coherent presentation) and
+    explicit size inequalities. The proof development also proves variants
+    (rit_main_density_only, rit_main_order_density_only), the free presentation,
+    the norm bound and the reduction of straight-line programs to trees
+    (RitSLP); these are not compared. Out of scope: the analytic density
+    theorem, the normalization algorithm, running time, primality testing,
+    random sampling and probability amplification, the concrete model
+    F_p[I]/(I^2+1) of the field with p^2 elements, nested radicals and
+    one-prime certificates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarRit.besicovitchPrimes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarRit.exists_root_galoisField"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarRit.rit_main_density_only_size"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Density of admissible primes p = B'k - 1 (prime, gcd(p - 1, D0) = 1)
+            among k <= K; enters the Lean statement only as the explicit
+            hypothesis DensityHypothesis (progModulus s) D0 K theta.
+          source: "Refinements to the prime number theorem for arithmetic progressions (via Proposition 5.7 of the source preprint)"
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT/Codex", "Anthropic Claude"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        SAPIO MORPHEUS, a research program designed and built by Filip
+        Majchrzak, steers general-purpose AI models through fixed procedures;
+        Lean 4, Mathlib and agent coding tools. Exact model revisions are not
+        tracked here.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "agent environments"
+      prompting_notes: "Human direction and verification requirements; independent formalization and checks."
+  spend_usd: "not tracked"
+  notes: >-
+    The human author directed the research and publication decisions. The
+    statements, mathematical proofs, computations, manuscript and Lean
+    formalization were produced with SAPIO MORPHEUS by AI agents based on
+    general-purpose models (OpenAI ChatGPT/Codex and Anthropic Claude). This
+    Comparator port (module-system port, Challenge and Solution, metadata) was
+    prepared with Anthropic Claude assistance in the same program. The formal
+    verification was run by the author-side AI workflow; external expert review
+    and historical priority have not been established. No claim that the
+    program improves performance over standard agents is made.
+fidelity:
+  divergences: >-
+    The Lean statements use GaloisField p 2 (an arbitrary model of the field
+    with p^2 elements) instead of the concrete model F_p[I]/(I^2+1) of the
+    algorithm. The norm bound is proved with the constant 3 sigma 4^sigma in one
+    size parameter sigma (bounding m and, by 2^sigma, D, the product of the
+    bases, every radicand, the product of the root indices, every constant and
+    the number of tree nodes) instead of the (s+1) 4^s of the written proof.
+    Circuits are expression trees; the separate RitSLP module shows that
+    circuits with shared gates unfold to trees with the same value, but this is
+    not part of the compared statements. The density of admissible primes is a
+    hypothesis for given K and theta rather than the analytic Proposition 5.7.
+    Besicovitch's theorem is proved for primes only, by a standard argument
+    different from Besicovitch's.
+review:
+  status: self-assessed
+  reviewers: ["none"]
+  notes: >-
+    Checked by the author-side AI workflow: full build of the ported files, a
+    scan for sorry, admit, axiom, unsafe and native_decide, 127 axiom reports
+    with only propext, Classical.choice and Quot.sound, kernel replay with
+    leanchecker, and a local run of the toolchain's lake comparator on exports of
+    Challenge and Solution (accepted by Lean's kernel, NanoDa and con-ron, and in
+    a paranoid run also by leanchecker-paranoid, lean4lean and con-leche), with
+    two negative controls rejected; see logs/. No external human review is
+    claimed.
+alignment:
+  namespace: PalomarRit
+  statements:
+    - source: "Theorem 2.3 (Besicovitch, prime case)"
+      lean: "PalomarRit.besicovitchPrimes"
+      module: "Solution"
+      status: "proved"
+      note: "Wrapper of Rit.besicovitchPrimes (RitBesicovitchProof)."
+    - source: "Lemmas 3.2 and 3.3 (existence of the D-th roots in the field with p^2 elements); Section 9"
+      lean: "PalomarRit.exists_root_galoisField"
+      module: "Solution"
+      status: "proved"
+      note: "Wrapper of Rit.exists_root_galoisField (RitRoots); stated for GaloisField p 2."
+    - source: "Propositions 4.1 and 4.2 with the counting step of Theorem 6.1; Section 9"
+      lean: "PalomarRit.rit_main_density_only_size"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Wrapper of Rit.rit_main_density_only_size (RitOrderNorm). The density of
+        admissible primes (Proposition 5.7) is the explicit hypothesis
+        DensityHypothesis; it is a literature dependency, not proved in Lean.
+    - source: "Proposition 5.7 (density of admissible primes)"
+      lean: "Rit.DensityHypothesis"
+      module: "Challenge"
+      status: "literature-dependency"
+      note: "Assumed as a hypothesis of the main statement; derived in the preprint from Thorner and Zaman."
+acknowledgements: "Lean, Mathlib, and the mathematical literature cited in the source preprint."

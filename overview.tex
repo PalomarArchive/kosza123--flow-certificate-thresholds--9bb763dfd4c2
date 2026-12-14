@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathpazo,microtype,xcolor}
+\usepackage[left=20mm,right=20mm,top=17mm,bottom=16mm]{geometry}
+\definecolor{ink}{HTML}{142E47}\definecolor{sea}{HTML}{006660}\definecolor{light}{HTML}{C4DAD9}\definecolor{slate}{HTML}{43596C}
+\usepackage[unicode,colorlinks,urlcolor=sea,pdftitle={Three Lean 4 projects and the scope of their proofs},pdfauthor={Filip Majchrzak | SAPIO MORPHEUS}]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\emergencystretch{1.5em}
+\newcommand{\sectiontitle}[2]{\par\vspace{7pt}{\color{light}\hrule height 0.9pt}\vspace{9pt}{\sffamily\bfseries\Large{\color{sea}#1}\quad #2}\par}
+\newcommand{\links}[1]{\par\vspace{1pt}{\sffamily\bfseries\small #1}\par}
+\newcommand{\sep}{\quad{\color{light}\textbar}\quad}
+\newcommand{\refline}[1]{\par{\color{slate}\small\texttt{#1}}\par}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\small\color{sea} FILIP MAJCHRZAK\hfill SAPIO MORPHEUS \quad / \quad 14 DEC 2026}\par
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont Three Lean 4 projects}\par
+{\large\color{slate}What the proofs establish and where to inspect them}\par
+\sectiontitle{01}{How fast can the number of spanning trees grow?}
+For a finite multigraph with \(m\geq 1\) edges, let \(\tau(G)\) count its spanning trees.
+The sharp exponential bound has an integer formulation that avoids real powers.
+\[
+  8^m\,\tau(G)^2<27^m,\qquad
+  \sup_G \tau(G)^{1/m}=\sqrt{27/8}.
+\]
+The Lean proofs cover loops and parallel edges. An explicit family proves sharpness even though no finite graph attains equality. The stronger conjectured planar bound is outside this result.
+\refline{PalomarKenyon.kenyon\_bound \quad PalomarKenyon.kenyon\_sharp}
+\links{\href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000110&version=1}{Palomar v1}
+\sep\href{https://github.com/kosza123/flow-certificate-thresholds/blob/2aa818f5d8a444cc3326c82d1ca58c96c3e6f834/Solution.lean}{Lean source}
+\sep\href{https://doi.org/10.5281/zenodo.25027741}{Paper v2.4}
+\sep\href{https://mathworld.wolfram.com/SpanningTree.html}{MathWorld}}
+\sectiontitle{02}{When can a five-phase sequence be perfect?}
+Suppose \(m\ge 1\) and \(5\nmid m\). A length-\(5m\) sequence of fifth roots of unity with zero periodic autocorrelation at every nonzero shift exists \textbf{if and only if \(m=1\)}. At length five the proof provides the witness \(a\mapsto \exp(2\pi i a^2/5)\).
+
+The project includes the corresponding nonexistence theorem for circulant Butson matrices. It builds on the OpenAI circulant Hadamard formalization and the earlier ternary project. The archive pins Lean 4.34.1. Run \texttt{lake env lean AxiomCheck.lean} after building the project.
+\refline{SapioMorpheus.Quinary.exists\_perfect\_quinary\_sequence\_iff}
+\links{\href{https://doi.org/10.5281/zenodo.25085272}{Paper v1.1}
+\sep\href{https://zenodo.org/api/records/25085272/files/e5-quinary-v1.1.zip/content}{Lean project and checks (ZIP)}}
+\sectiontitle{03}{When does a radical identity survive reduction?}
+The formalization proves a version of Besicovitch's linear independence theorem for radicals of distinct primes. It also establishes the existence of roots in suitable finite fields and a counting bound on the number of modular tests that can miss a nonzero value.
+
+The count assumes a lower bound on the supply of admissible primes. The analytic estimate, the running-time analysis and the full \(\mathrm{coRP}\) conclusion remain outside the registered formal proof.
+\refline{PalomarRit.besicovitchPrimes \quad PalomarRit.rit\_main\_density\_only\_size}
+\links{\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000013&version=1}{Palomar v1}
+\sep\href{https://github.com/kosza123/flow-certificate-thresholds/blob/dc4f3f40633e6cec0872672d59c0cfe1cff85d88/radical-identity-testing/Solution.lean}{Lean source}
+\sep\href{https://doi.org/10.5281/zenodo.25027736}{Paper v1.5.0}}
+\vfill
+{\color{light}\hrule height 0.9pt}
+\vspace{5pt}
+{\sffamily\footnotesize\color{slate}
+\href{https://orcid.org/0009-0007-3475-8900}{Filip Majchrzak \quad ORCID 0009-0007-3475-8900}\hfill Research overview \quad / \quad 1 of 1\par
+The work used AI for mathematical reasoning, code and writing under the author's direction. OpenAI Codex prepared this summary. Palomar entries refer to fixed source revisions. Registration certifies a mechanical check of specified statements and does not establish priority or constitute peer review.}
+\end{document}

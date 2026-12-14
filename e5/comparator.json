@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarE5.quinary_iff",
+    "PalomarE5.no_shift_invariant_butson"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

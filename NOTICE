@@ -1,0 +1,102 @@
+E5 for Lean 4.35.0
+Filip Majchrzak, SAPIO MORPHEUS, December 2026
+
+This snapshot adapts the Lean code of E5 v1.1 at DOI 10.5281/zenodo.25085272.
+The historical notice below describes that source distribution. In this port,
+all retained Lean files have module headers, public imports and public
+sections. The file RamifiedComparison/Auxiliary.lean was unused and is omitted.
+RamifiedComparison/Core.lean imports specific Mathlib modules. The helper
+binom and the lemma action_primeCompl are public because exposed definitions
+depend on them. AxiomCheck.lean covers the port and its added statements.
+
+The IsButsonHadamard definition in e5/E5Butson.lean is from the Formal
+Conjectures Authors (2026), under Apache-2.0, at
+https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean
+The connecting lemmas, Challenge and Solution are additions in this port.
+
+Original notice from E5 v1.1 follows.
+
+QuinaryCirculantHadamard — SAPIO MORPHEUS / Filip Majchrzak
+
+Apache License 2.0, see LICENSE.
+
+QuinaryResidue.lean is copied unchanged from E5 v1.0, DOI
+10.5281/zenodo.25056199. The derived modules below are adapted from
+E3 v1.5, DOI 10.5281/zenodo.25027793, which in turn uses the OpenAI
+circulant Hadamard proof at commit 231fff3d84657fd4e36282e32c099d048bbe6b68.
+
+Adapted E3 modules (source named in each header):
+AlternatingLocalizationQ.lean
+CyclotomicAwayLocalQ.lean
+CyclotomicRingsQ.lean
+CyclotomicTorsionQ.lean
+PrimeCharacterEvaluationsQ.lean
+QuinaryBlocks.lean
+QuinaryBridge.lean
+
+Unchanged files copied via E3, originally OpenAI except as noted:
+AlternatingLocalization.lean
+AlternatingProducts.lean
+CoefficientEvaluation.lean
+CyclicEvaluation.lean
+CyclicEvaluationAt.lean
+CyclicEvaluationProjection.lean
+CyclicPolynomial.lean
+CyclicProjection.lean
+CyclicProjectionPolynomial.lean
+CyclicRing.lean
+CyclicScalarDivision.lean
+CyclotomicAdjoin.lean
+CyclotomicAwayLocal.lean
+CyclotomicFactorDivision.lean
+CyclotomicLocalBase.lean
+CyclotomicProjection.lean
+CyclotomicRemainder.lean
+CyclotomicRings.lean
+Kronecker.lean
+LocalComparison.lean
+LocalComparisonInduction.lean
+LocalDVR.lean
+LocalizationIntersection.lean
+LocalizationMaps.lean
+PrimeCharacterEvaluations.lean
+PrimeComponents.lean
+PrimeComponentsM.lean
+RamifiedEisenstein.lean
+RamifiedLocal.lean
+RamifiedUnit.lean
+ResidueOneAssociation.lean
+PrimeComponentsM.lean is from E3, adapted there from OpenAI PrimeComponents.lean.
+
+RamifiedComparison/Core.lean, Localized.lean and Auxiliary.lean are unchanged
+from acprk/butson-hadamard-prime-once commit
+f1660eb289df4a87f9cce0271775b4fcfe1c34bb, Apache License 2.0.
+
+AlternatingField.lean, AlternatingNorm.lean and ResidueTorsion.lean are unchanged OpenAI files
+taken via E3, with the same commit and Apache-2.0 provenance as above.
+
+Modules written for E5 v1.1 (Apache License 2.0, SAPIO MORPHEUS). They
+import the modules listed above and do not copy code from other sources:
+QuinaryAlternating.lean
+QuinaryBalance.lean
+QuinaryCoefficientArithmetic.lean
+QuinaryCyclotomic.lean
+QuinaryDigits.lean
+QuinaryEvaluations.lean
+QuinaryExtraction.lean
+QuinaryFirstDigit.lean
+QuinaryInvolution.lean
+QuinaryLocalDigits.lean
+QuinaryLocalFive.lean
+QuinaryMoments.lean
+QuinaryNormalization.lean
+QuinaryPairedValues.lean
+QuinaryProjectedMoment.lean
+QuinaryRamification.lean
+QuinaryResidueTable.lean
+QuinaryRowDigits.lean
+QuinaryTheorem.lean
+QuinaryUnramified.lean
+QuinaryWitness.lean
+AxiomCheck.lean lists the final and main intermediate declarations for
+#check and #print axioms.

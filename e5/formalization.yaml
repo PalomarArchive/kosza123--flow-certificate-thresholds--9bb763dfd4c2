@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: "Perfect quinary sequences of length 5m with 5 not dividing m"
+  description: >-
+    A perfect quinary sequence takes values among the complex fifth roots of unity and
+    has zero periodic autocorrelation at every nonzero cyclic shift. We prove that
+    for positive m with 5 not dividing m, such a sequence of length 5m exists
+    if and only if m = 1. The proof includes a quadratic phase sequence at length
+    five. We also exclude Butson Hadamard matrices of order 5m over the fifth
+    roots of unity for m greater than one under the same divisibility condition
+    and a simultaneous cyclic shift symmetry of the rows and columns. The
+    enumerations of the rows and columns may be chosen independently.
+    The proof pairs the leading residues of inverse characters and combines
+    a quadratic moment identity with a cyclotomic alternating product.
+    The results leave lengths divisible by 25 and matrices without the stated
+    symmetry outside their scope.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05B20, 11T24, 03B35]
+sources:
+  - title: "Perfect quinary sequences of length 5m with 5 not dividing m: extending the circulant Hadamard method to fifth roots of unity"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25085272"
+    location: "https://doi.org/10.5281/zenodo.25085272"
+    relationship: formalizes
+    note: >-
+      Theorem 1 of E5 v1.1. The sequence classification is compared in both
+      directions. The matrix statement compares the nonexistence direction with
+      circulancy expressed by a one-step cyclic shift in two independent orderings.
+      No claim of priority or external peer review is made.
+    author_endorsement: participated
+  - title: "The circulant Hadamard conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    location: "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68"
+    relationship: adapts
+    note: "The alternating product and local comparison method. The real circulant Hadamard theorem itself is outside the present comparison."
+  - title: "Group-Invariant Butson Hadamard Matrices and a Prime Dividing the Order Exactly Once"
+    type: paper
+    location: "https://github.com/acprk/butson-hadamard-prime-once/tree/f1660eb289df4a87f9cce0271775b4fcfe1c34bb"
+    relationship: adapts
+    note: "Lemma 4.10 (Lemma A) supplies ramified comparison at five. The paper at the cited revision does not name an author."
+  - title: "Relative (pn,p,pn,n)-difference sets with gcd(p,n)=1"
+    authors: ["Tao Feng"]
+    type: paper
+    id: "10.1007/s10801-008-0124-5"
+    location: "J. Algebraic Combin. 29 (2009), 91-106"
+    relationship: adapts
+    note: "The proof uses the moment argument in the quinary setting, implemented within the project."
+  - title: "Perfect ternary sequences of length 3m with 3 not dividing m"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25027793"
+    location: "https://doi.org/10.5281/zenodo.25027793"
+    relationship: adapts
+    note: "The preceding E3 project supplies a ternary version of the method. The treatment of the leading residues changes at five."
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25085272"
+    relationship: builds-on
+    note: >-
+      This is a port of the same E5 v1.1 Lean proof from 4.34.1 to 4.35.0.
+      It incorporates the finite-field part from E5 v1.0, DOI 10.5281/zenodo.25056199.
+      Module visibility and imports have changed. The new E5Butson module derives
+      a shift formulation from the proved circulant matrix exclusion.
+  - id: "https://doi.org/10.5281/zenodo.25027793"
+    relationship: builds-on
+    note: "E3 v1.5 supplied adapted quinary modules and earlier infrastructure. See NOTICE for the file history."
+  - id: "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68"
+    relationship: builds-on
+    note: "Original OpenAI formalization of the circulant Hadamard method. The E5 archive includes its algebraic modules via E3, as listed in NOTICE."
+  - id: "https://github.com/acprk/butson-hadamard-prime-once/tree/f1660eb289df4a87f9cce0271775b4fcfe1c34bb"
+    relationship: builds-on
+    note: "The modules RamifiedComparison.Core and RamifiedComparison.Localized implement the ramified comparison used here."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean"
+    relationship: adapts
+    note: "E5Butson copies the IsButsonHadamard definition into a separate namespace and proves two lemmas. The comparison spells out the matrix conditions directly."
+status:
+  scope: >-
+    The two selected results are the iff classification for sequences and the
+    matrix exclusion with cyclic symmetry. All functions use cyclic indexing
+    and periodic correlation. Neither a classification of arbitrary Butson matrices
+    nor the preprint's separate corollary for general lengths is compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarE5.quinary_iff"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarE5.no_shift_invariant_butson"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "OpenAI ChatGPT", "Anthropic Claude"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        AI agents produced the argument, formalization, manuscript and checks
+        under human direction. Codex prepared the Lean proof and this module
+        port, including the matrix adapter and comparison files. ChatGPT helped
+        with literature checks. Claude agents checked, edited and packaged
+        the source releases. Details appear in the E5 v1.1 preprint.
+  notes: >-
+    Filip Majchrzak designed SAPIO MORPHEUS, set the research goals, directed
+    the work and made the publication decision. The code uses Lean 4 and Mathlib.
+    The two deliberate holes in Challenge.lean belong to the statement template
+    only. All proof counts refer to the Solution and its dependencies.
+fidelity:
+  divergences: >-
+    NeZero m on a natural number expresses positivity. The sequence theorem
+    includes existence at five. Only the exclusion for m greater than one is
+    selected in matrix form. The one-step shift implies the usual circulant
+    form by iteration, proved in E5Butson.lean.
+review:
+  status: self-assessed
+  notes: >-
+    The source preprint documents agent checks of the proof and separate builds
+    of E5 v1.1. The port was prepared and tested with Codex in the author's
+    workflow. No external human peer review or priority determination is claimed.
+acknowledgements: "OpenAI, the prime-once project, Tao Feng, the Formal Conjectures authors and the Lean and Mathlib communities."

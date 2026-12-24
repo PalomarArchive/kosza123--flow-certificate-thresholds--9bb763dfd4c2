@@ -1,0 +1,116 @@
+Port notice, December 2026. Filip Majchrzak, SAPIO MORPHEUS with OpenAI Codex. The following original notice describes the v1.6 sources before porting. All 52 OAI files now have module headers and public visibility. The Mathlib import in Model was narrowed. The original source archive is at https://doi.org/10.5281/zenodo.25085487. The comparison modules are new.
+
+TernaryCirculantHadamard
+Lean 4 formalization: there is no perfect ternary sequence of length 3m
+(equivalently, no circulant Butson Hadamard matrix BH(3m, 3)) for m > 1, 3 ∤ m.
+
+This directory combines
+  * files taken unchanged from OpenAI's openai/math repository,
+    https://github.com/openai/math, commit
+    231fff3d84657fd4e36282e32c099d048bbe6b68 (4 Dec 2026), directory lean/,
+    licensed under the Apache License, Version 2.0;
+  * new files written on 2026-12-09, some of them derived from OpenAI files
+    of that repository by modification, as stated below.
+The files are distributed under the Apache License, Version 2.0 (see LICENSE).
+The OpenAI files carry no copyright header; the upstream repository ships only
+the LICENSE file, and no NOTICE file.
+
+Derived files were changed from the stated OpenAI originals. They were
+produced by scripted string replacements with asserted counts (renamed
+namespaces and imports, Gaussian ring Z[i] replaced by the Eisenstein ring
+Z[omega], norm u^2 replaced by u, hypothesis `Odd u` replaced by `¬ 3 ∣ u`);
+where marked "via an intermediate copy", the intermediate copy also received
+small hand-written proof adjustments. The intermediate copies are not part of
+this release.
+Each new file begins with a comment stating its provenance and that it was
+changed or added on 2026-12-09.
+
+Paths are relative to OAI/LinearAlgebra/CirculantHadamard/.
+
+Files from OpenAI openai/math (38):
+AlternatingField.lean                  OpenAI openai/math @231fff3d, unchanged
+AlternatingLocalization.lean           OpenAI openai/math @231fff3d, unchanged
+AlternatingNorm.lean                   OpenAI openai/math @231fff3d, unchanged
+AlternatingProducts.lean               OpenAI openai/math @231fff3d, unchanged
+Basic.lean                             OpenAI openai/math @231fff3d, unchanged
+BinaryCharacterSum.lean                OpenAI openai/math @231fff3d, unchanged
+BinaryCoefficients.lean                OpenAI openai/math @231fff3d, unchanged
+CoefficientEvaluation.lean             OpenAI openai/math @231fff3d, unchanged
+CyclicEvaluation.lean                  OpenAI openai/math @231fff3d, unchanged
+CyclicEvaluationAt.lean                OpenAI openai/math @231fff3d, unchanged
+CyclicEvaluationProjection.lean        OpenAI openai/math @231fff3d, unchanged
+CyclicPolynomial.lean                  OpenAI openai/math @231fff3d, unchanged
+CyclicProjection.lean                  OpenAI openai/math @231fff3d, unchanged
+CyclicProjectionPolynomial.lean        OpenAI openai/math @231fff3d, unchanged
+CyclicRing.lean                        OpenAI openai/math @231fff3d, unchanged
+CyclicScalarDivision.lean              OpenAI openai/math @231fff3d, unchanged
+CyclotomicAdjoin.lean                  OpenAI openai/math @231fff3d, unchanged
+CyclotomicAwayLocal.lean               OpenAI openai/math @231fff3d, unchanged
+CyclotomicFactorDivision.lean          OpenAI openai/math @231fff3d, unchanged
+CyclotomicLocalBase.lean               OpenAI openai/math @231fff3d, unchanged
+CyclotomicProjection.lean              OpenAI openai/math @231fff3d, unchanged
+CyclotomicRemainder.lean               OpenAI openai/math @231fff3d, unchanged
+CyclotomicRings.lean                   OpenAI openai/math @231fff3d, unchanged
+FirstOrderResidue.lean                 OpenAI openai/math @231fff3d, unchanged
+Kronecker.lean                         OpenAI openai/math @231fff3d, unchanged
+LocalComparison.lean                   OpenAI openai/math @231fff3d, unchanged
+LocalComparisonInduction.lean          OpenAI openai/math @231fff3d, unchanged
+LocalDVR.lean                          OpenAI openai/math @231fff3d, unchanged
+LocalizationIntersection.lean          OpenAI openai/math @231fff3d, unchanged
+LocalizationMaps.lean                  OpenAI openai/math @231fff3d, unchanged
+Model.lean                             OpenAI openai/math @231fff3d, unchanged
+PrimeCharacterEvaluations.lean         OpenAI openai/math @231fff3d, unchanged
+PrimeComponents.lean                   OpenAI openai/math @231fff3d, unchanged
+RamifiedEisenstein.lean                OpenAI openai/math @231fff3d, unchanged
+RamifiedLocal.lean                     OpenAI openai/math @231fff3d, unchanged
+RamifiedUnit.lean                      OpenAI openai/math @231fff3d, unchanged
+ResidueOneAssociation.lean             OpenAI openai/math @231fff3d, unchanged
+ResidueTorsion.lean                    OpenAI openai/math @231fff3d, unchanged
+
+New files (14):
+AlternatingLocalizationE.lean          new (2026-12-09); derived from OpenAI file
+                                       AlternatingLocalization.lean (section
+                                       ActualAlternatingProduct) by systematic
+                                       modification, via an intermediate copy
+AlternatingTorsionE.lean               new (2026-12-09); derived from OpenAI file
+                                       AlternatingTorsion.lean by systematic
+                                       modification, via an intermediate copy
+CyclotomicAwayLocalE.lean              new (2026-12-09); derived from OpenAI file
+                                       CyclotomicAwayLocal.lean by systematic
+                                       modification
+CyclotomicTorsionE.lean                new (2026-12-09); derived from OpenAI file
+                                       CyclotomicTorsion.lean by systematic
+                                       modification
+PrimeCharacterEvaluationsE.lean        new (2026-12-09); derived from OpenAI file
+                                       PrimeCharacterEvaluations.lean by
+                                       systematic modification, via an
+                                       intermediate copy
+PrimeComponentsM.lean                  new (2026-12-09); derived from OpenAI file
+                                       PrimeComponents.lean by systematic
+                                       modification
+CyclotomicRingsE.lean                  new (2026-12-09); hand-written Eisenstein
+                                       analogue of OpenAI file CyclotomicRings.lean,
+                                       adapted from it (i replaced by omega = rho 3)
+TernaryArith.lean                      new (2026-12-09)
+TernaryResidue.lean                    new (2026-12-09); follows the pattern of
+                                       OpenAI file BinaryResidue.lean, from which
+                                       some passages are adapted
+TernaryCharacterSum.lean               new (2026-12-09); follows the pattern of
+                                       OpenAI file BinaryCharacterSum.lean
+TernaryEndgame.lean                    new (2026-12-09)
+TernaryBlocks.lean                     new (2026-12-09); follows the pattern of
+                                       OpenAI file BinaryBlocks.lean, from which
+                                       some passages are adapted
+TernaryBridge.lean                     new (2026-12-09)
+TernaryMain.lean                       new (2026-12-09); wrapper theorems
+
+Files at the top level:
+AxiomCheck.lean                        new (2026-12-09)
+lakefile.toml                          new (2026-12-09)
+lake-manifest.json                     new (2026-12-09); pins the dependency
+                                       revisions (Mathlib d13f23b723)
+lean-toolchain                         same content as the upstream
+                                       lean/lean-toolchain (leanprover/lean4:v4.34.1)
+README.md, NOTICE, SHA256SUMS          new (2026-12-09)
+LICENSE                                Apache License 2.0, copied unchanged from
+                                       the upstream repository

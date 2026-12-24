@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: "Perfect ternary sequences of length 3m with 3 not dividing m"
+  description: >-
+    A perfect ternary sequence takes values among the complex cube roots of
+    unity and has zero periodic autocorrelation at every nonzero shift. For
+    positive m with 3 not dividing m, such a sequence of length 3m exists if
+    and only if m equals one. This includes even m. We also exclude circulant
+    Butson Hadamard matrices BH(3m,3) for m greater than one under the same
+    divisibility hypothesis. The proof uses an alternating product over
+    characters, a local comparison and a coefficient calculation over the
+    Eisenstein integers. Lengths divisible by nine and matrices without the
+    circulant condition lie outside these statements.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05B20, 11T24, 03B35]
+sources:
+  - title: "Perfect ternary sequences of length 3m with 3 ∤ m: extending the proof of the circulant Hadamard conjecture"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25085487"
+    location: "https://doi.org/10.5281/zenodo.25085487"
+    relationship: formalizes
+    note: >-
+      Theorem E3 in version 1.6 and its length-three witness. The second
+      declaration gives the exclusion in circulant matrix form.
+    author_endorsement: participated
+  - title: "The circulant Hadamard conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    location: "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68"
+    relationship: adapts
+    note: >-
+      The alternating product and residue comparison arguments come from this
+      development. The conclusions here concern the ternary alphabet.
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25085487"
+    relationship: builds-on
+    note: >-
+      The same E3 proof in Lean 4.34.1 is included in the v1.6 release.
+      This port changes module visibility and imports and adds the Palomar
+      statement and proof interface. It does not claim an independent proof.
+  - id: "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68"
+    relationship: builds-on
+    note: >-
+      Source of 38 modules in the original E3 release and of material adapted
+      to the Eisenstein setting. NOTICE lists the lineage by file.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000086&version=1"
+    relationship: other
+    note: >-
+      The later E5 formalization uses fifth roots and a different endgame.
+      Its Palomar project provides a packaging template.
+status:
+  scope: >-
+    The two declarations compare the sequence classification and the
+    circulant matrix exclusion. The noncyclic extensions and difference-set
+    applications of the preprint are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: PalomarE3.ternary_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: PalomarE3.no_circulant
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        AI agents developed the manuscript, proofs, checks and literature
+        comparisons under human direction. Codex prepared this module port,
+        the two comparison files and the metadata from the public Lean archive.
+  notes: >-
+    Filip Majchrzak designed SAPIO MORPHEUS and directed the project.
+    The two intentional holes in the Challenge are statement templates.
+    The counts refer to the Solution and its dependencies.
+fidelity:
+  divergences: >-
+    NeZero m expresses positivity of the natural number m. The cyclic
+    matrix is explicitly given by H i j = f (j - i). The comparison includes
+    existence at length three in sequence form only.
+review:
+  status: self-assessed
+  notes: >-
+    The preprint reports AI-assisted checks. No independent human review or
+    claim of priority is implied.
+acknowledgements: "OpenAI for the circulant Hadamard method and Lean library, and the Lean and Mathlib communities."
